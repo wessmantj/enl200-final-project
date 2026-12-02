@@ -626,6 +626,22 @@ def make_basement_floor():
         px(d, wx, wy, (105, 103, 100))
     return img
 
+def make_office_floor():
+    """16x16 office floor tile — warm beige linoleum, thin grout lines, clean"""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    # Base: warm light beige (linoleum / vinyl tile)
+    rect(d, 0, 0, 15, 15, (200, 193, 178))
+    # Thin grout lines (slightly darker)
+    rect(d, 0, 0, 15, 0, (170, 163, 150))
+    rect(d, 0, 0, 0, 15, (170, 163, 150))
+    rect(d, 15, 0, 15, 15, (175, 168, 155))
+    rect(d, 0, 15, 15, 15, (175, 168, 155))
+    # Subtle surface variation (not cracks, just gentle tone shifts)
+    for wx, wy in [(4, 3), (11, 5), (7, 10), (13, 12), (2, 13)]:
+        px(d, wx, wy, (192, 185, 170))
+    return img
+
 def make_wall_tile():
     """16x16 factory wall — gray industrial"""
     img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
@@ -828,13 +844,14 @@ def make_decals():
 # ---------------------------------------------------------------------------
 
 def make_factory_tileset():
-    """Assemble a 128x64 tileset sheet with all floor/wall tiles"""
+    """Assemble a tileset sheet with all floor/wall tiles"""
     tiles = [
         make_factory_floor(),
         make_basement_floor(),
         make_wall_tile(),
         make_moss_patch(),
         make_moss_dense(),
+        make_office_floor(),
     ]
     # Pad to 16x16 each
     sheet = Image.new("RGBA", (16 * len(tiles), 16), (0, 0, 0, 0))
@@ -926,6 +943,7 @@ def main():
         "wall":            make_wall_tile(),
         "moss_patch":      make_moss_patch(),
         "moss_dense":      make_moss_dense(),
+        "office_floor":    make_office_floor(),
     }
     for name, tile in tiles.items():
         save(scale4x(tile), "tilesets", f"{name}.png")

@@ -24,6 +24,7 @@ SceneTransition="*res://scripts/autoload/SceneTransition.gd"
 GameState="*res://scripts/autoload/GameState.gd"
 WorldTravel="*res://scripts/autoload/WorldTravel.gd"
 PauseMenu="*res://scripts/autoload/PauseMenu.gd"
+AudioManager="*res://scripts/autoload/AudioManager.gd"
 
 [display]
 

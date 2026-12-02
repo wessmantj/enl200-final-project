@@ -32,7 +32,7 @@ const LAYOUT: Array[String] = [
 ]
 
 # Atlas coords in assets/sprites/tilesets/_sheet_tileset.png
-const TILE_OFFICE_FLOOR := Vector2i(0, 0)
+const TILE_OFFICE_FLOOR := Vector2i(5, 0)
 const TILE_WALL := Vector2i(2, 0)
 
 const PACKETS_PER_DAY := 6

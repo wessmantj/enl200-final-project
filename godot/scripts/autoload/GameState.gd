@@ -63,7 +63,7 @@ func reset_yoshiko() -> void:
 	yoshiko_pages_total = 0
 
 func reset_narrator() -> void:
-	day = 1
+	_reset_common()
 	narrator_haze = 0.0
 	narrator_packets_total = 0
 	narrator_saw_yoshiko = false
@@ -77,7 +77,7 @@ var furufue_hunt_done := false      # ran the family moss hunt
 var furufue_samukawa_done := false  # old man Samukawa + Hikaru visited
 
 func reset_furufue() -> void:
-	day = 1
+	_reset_common()
 	furufue_drift = 0.0
 	furufue_samples_total = 0
 	furufue_hunt_done = false

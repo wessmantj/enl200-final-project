@@ -94,13 +94,17 @@ func _refresh() -> void:
 	match state:
 		State.IDLE:
 			sprite.texture = TEX_IDLE
+			AudioManager.set_shredder(false)
 		State.ACTIVE:
 			sprite.texture = TEX_ON
 			_shake = create_tween().set_loops()
 			_shake.tween_property(sprite, "position:x", 2.0, 0.05)
 			_shake.tween_property(sprite, "position:x", -2.0, 0.05)
+			AudioManager.set_shredder(true)
 		State.JAMMED:
 			sprite.texture = TEX_JAMMED
+			AudioManager.set_shredder(false)
 		State.FULL:
 			sprite.texture = TEX_IDLE
 			sprite.modulate = Color(1.0, 0.7, 0.6)
+			AudioManager.set_shredder(false)
